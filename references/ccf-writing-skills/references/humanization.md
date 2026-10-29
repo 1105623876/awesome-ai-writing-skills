@@ -46,6 +46,8 @@ Do not mechanically delete `not`, `only`, `may`, `however`, `limited`, or their 
 
 Give each paragraph a scientific purpose and a retained message. Develop the reason, operation, or evidence that supports it. End where that point is complete; do not append a caution, future-work sentence, or novelty disclaimer to every paragraph.
 
+Let an argument develop across as many paragraphs as it needs. Present its reasoning, evidence, and supported conclusion before discussing boundaries that require the reader to reassess it. A counterargument belongs within the progression when it motivates a revised hypothesis or the next inference. Conditions essential to interpreting a claim belong in that claim. Do not interrupt each sentence or paragraph with what it cannot prove, or turn this guidance into a fixed order for all papers.
+
 - Abstract: explain the problem, contribution, mechanism, and decisive evidence. Express scope in the task or result statement. A separate limitations sentence is needed only when omission would materially misrepresent the central finding or the venue requires it.
 - Introduction and related work: establish the actual technical difference from the closest work. Do not pre-empt accusations of incrementalism or dismiss prior work to make the contribution appear larger.
 - Method: describe operations, assumptions, and relevant configurations. Do not repeatedly justify why the design should be acceptable to a reviewer.
