@@ -34,6 +34,7 @@
 |---|---|---|
 | Codex | `.agents/skills/ai-writing/` | `~/.agents/skills/ai-writing/` |
 | Claude Code | `.claude/skills/ai-writing/` | `~/.claude/skills/ai-writing/` |
+| 其他兼容 `~/.agents/skills/` 的客户端（如 Antigravity） | `.agents/skills/ai-writing/` | `~/.agents/skills/ai-writing/` |
 
 `~` 表示运行助手的用户主目录，Windows 也可填写对应的完整路径。目录说明见 [OpenAI 官方文档](https://learn.chatgpt.com/docs/build-skills) 和 [Claude Code 官方文档](https://code.claude.com/docs/en/skills)。
 
@@ -53,7 +54,21 @@ Claude Code 把目标目录换成上表中的 `.claude/skills/ai-writing/`。两
 
 新建会话，确认客户端能发现 `ai-writing`，再要求“使用 ai-writing”。安装时请保留整个 `references/` 目录，助手会从中读取具体规则和示例。包内只有根目录的 `SKILL.md` 是 skill 入口，各参考原来的入口都改存为普通文档 `source.md`。
 
-其他支持 [Agent Skills](https://agentskills.io/specification) 的助手，请按各自的说明安装。当前版本为 0.5.0。
+其他支持 [Agent Skills](https://agentskills.io/specification) 的助手，请按各自的说明安装。当前版本为 0.6.0。
+
+**更新同步建议**：如果平时直接在本仓库里修改规则，建议在个人目录保留实体副本并用 `rsync` 同步（部分客户端在扫描 `~/.agents/skills/` 时对目录软链存在兼容风险）：
+
+```sh
+rsync -ai --delete --exclude=.git /path/to/awesome-ai-writing-skills/ ~/.agents/skills/ai-writing/
+```
+
+Windows PowerShell 可用 `robocopy` 镜像同步（排除 `.git`）：
+
+```powershell
+robocopy D:\path\to\awesome-ai-writing-skills "$env:USERPROFILE\.agents\skills\ai-writing" /MIR /XD .git
+```
+
+修改仓库后，可运行 `python3 scripts/check-repo.py` 检查唯一入口、`SKILL.md` 体积预算、参考头部、相对链接完整性和 `ste-lint.py --selftest`。
 
 2026-10-04 在 macOS 的 Codex 0.160.0 中实测：安装到 `~/.agents/skills/ai-writing/` 后，本机 App Server 的 `skills/list` 在本仓库目录和仓库外目录都发现了一个已启用的 `ai-writing`，作用域为个人技能（`user`），本包没有解析错误。测试未配置额外搜索目录，也未把参考注册成独立 skill。发现接口见 [OpenAI 官方文档](https://learn.chatgpt.com/docs/app-server)。
 
@@ -71,6 +86,7 @@ HTML 参考附有单文件渲染脚本；只有决定生成页面且已有 Node.
 回答、讲解、起草和改稿时使用 ai-writing 的通用写法：内容具体，读者能跟上，句子自然。
 回答先回应问题；讲解说明机制，必要时举例；文章和论文按读者、材料与文体组织。
 不复述问题，不写空泛铺垫，不加客套结尾。长短跟着任务走，术语保持一致。
+论证先讲清理由、证据与判断，再在需要重新判断的节点讨论反例或局限，不逐段打断推进。
 用户纠正方向或排除某项后，按最终要求写，不把放弃的方案写进标题或反复解释。
 需要比较、变更记录或说明影响结果的条件时，再交代相关取舍。
 英文回答默认用 STE-flavored（八成 STE）：操作句不超过 20 词，说明句不超过 25 词，
@@ -134,11 +150,10 @@ Use ai-writing. Explain how X works in STE-flavored style.
 
 | 场景或指令 | 参考 | 主要内容 |
 |---|---|---|
-| 中文语体、句法、套话与修辞 | [qu-ai-wei](references/qu-ai-wei/source.md) | 51 类模式、九种语体、例外与完整示例 |
-| 点名 Humanizer-zh，或补充诊断 | [Humanizer-zh](references/humanizer-zh/source.md) | 24 类写法与作者语气的处理 |
+| 中文语体、句法、套话与修辞 | [qu-ai-wei](references/qu-ai-wei/source.md) | 语体例外、标点语序、51 类模式、品牌文案与完整示例 |
+| 点名 Humanizer-zh，或补充诊断 | [Humanizer-zh](references/humanizer-zh/source.md) | 24 类模式速查与作者语气原则 |
 | 英文回答和技术说明 | [ASD-STE100](references/asd-ste100/source.md) | STE-flavored / Strict、规则、例子与可选检查脚本 |
-| 摘要、引言、Results、Discussion 与正文取舍 | [nature-writing](references/nature-writing/source.md) | 章节分工、证据组织、论断分寸与补充材料安排 |
-| 论文逐句去套话、方法论文章节与计算机会议 | [ccf-writing-skills](references/ccf-writing-skills/source.md) | 防御性句子改写、引言与相关工作、方法与实验、会议适配与论文卡片 |
+| 学术论文起草、润色、章节与审稿 | [academic-writing](references/academic-writing.md) | 统一学术规范，并按问题分流 [nature-writing](references/nature-writing/source.md) 与 [ccf-writing-skills](references/ccf-writing-skills/source.md) |
 | 论文或技术材料翻译 | [paper-translate](references/paper-translate/source.md) | 忠实翻译、可选对照、长文接续与图表处理 |
 | 理解或评价单篇论文 | [paper-well-know](references/paper-well-know/source.md) | 来源、方法与证据分析、可选笔记结构 |
 | 解释概念、比较方法或梳理方向 | [concept-well-know](references/concept-well-know/source.md) | 概念关系、例子、可选数学核对与配图 |
@@ -164,7 +179,7 @@ Use ai-writing. Explain how X works in STE-flavored style.
 
 这些参考名称用于选择方法，不是需要另外安装的命令；已有客户端是否支持同名斜杠命令，由其实际配置决定。翻译不默认附生词表，概念解释不默认生成文件，论文笔记不固定五段，复杂回答不按数量自动生成 HTML。用户要对照、评分、系统报告或核对记录时，再按其要求展开。
 
-原有参考保留具体方法、例子与例外；CCF 的论文写作方法在 0.5.0 换成新版的逐句改写与章节方法，旧的通用故事线已移除；新引入的五份也作了适配改写，原版可从记录的 Git 来源追溯。一般论文、综述和学位论文由总入口处理。局部润色保留原稿结构，只有要求起草或重组时才借用章节方法；Nature 与 CCF 方法都不当作统一论文模板，也不强加计算机会议结构。CCF 卡片已随仓库提供；三篇论文 PDF 由使用者本地提供，可放在 `references/ccf-writing-skills/paper_ref/`，卡片也附原文链接。
+原有参考保留具体方法、例子与例外；0.5.0 将 CCF 论文写作方法换成逐句改写与章节方法并移除旧故事线，0.6.0 进一步将 `qu-ai-wei` 与 `humanizer-zh` 改写拆分为按需轻量参考、收敛学术总入口并清理 CCF 历史自定义格式与自测残留（全部 22 张顶会论文卡片及会议/审稿模块保留）。一般论文、综述和学位论文经由总入口与 [academic-writing.md](references/academic-writing.md) 处理。局部润色保留原稿结构，只有要求起草或重组时才借用章节方法；Nature 与 CCF 方法都不当作统一论文模板，也不强加计算机会议结构。CCF 卡片随仓库提供；三篇论文 PDF 由使用者本地提供，可放在 `references/ccf-writing-skills/paper_ref/`，卡片也附原文链接。
 
 发现论断超出现有证据，或字数等要求与必须保留的内容冲突时，会指出具体问题，不擅自改动事实和论断强度。参考中的门检、强制报告、固定打分、自审轮次和配套调用不默认执行，也不在后台暗中执行。
 

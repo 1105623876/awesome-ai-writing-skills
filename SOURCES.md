@@ -10,7 +10,7 @@
 
 ## 原有四份参考
 
-Humanizer-zh、qu-ai-wei 和 CCF 来自维护者本地保存的副本，ASD-STE100 下载自其 GitHub 仓库。早期整合调整了入口文件名、用途说明、存档说明和本地链接，具体见下文；0.4.2 又改写了 CCF 入口和部分配套说明，其余三份保留原正文。
+Humanizer-zh、qu-ai-wei 和 CCF 来自维护者本地保存的副本，ASD-STE100 下载自其 GitHub 仓库。早期整合调整了入口文件名、用途说明、存档说明和本地链接，具体见下文；0.4.2 与 0.5.0 改写了 CCF 入口及核心方法，0.6.0 进一步将 `qu-ai-wei`、`humanizer-zh` 与 `asd-ste100` 入口整理为无冲突轻量参考（详见下文 0.6.0 记录）。
 
 | 参考 | 版本 | 项目内入口 | 原始来源 |
 |---|---|---|---|
@@ -90,3 +90,14 @@ CCF 改为参考入口加按需方法文件的形式，仍通过根目录 `SKILL
 - 自拟论文例子原来在句尾追加“仍需验证”，与 humanization 的“重复限定”冲突，改为只在句首交代一次测试范围。
 - humanization 恢复上游“使用证据所能支持的最强措辞”，层叠限定的改法不再默认保留 `preliminary`。
 - 评分循环删去残留的固定故事链；评分、模拟评审与会议适配写明：审稿视角用于找出缺少的证据，修订稿用论文自己的口吻写，安抚审稿人的话放进回复信。范例分析与清单中面向审稿人的措辞改为面向读者。
+
+## 0.6.0：净化中文参考、收敛学术入口与轻量自检
+
+重构前完整基线位于提交 `72dc9122e1fd31d89e19c0f1cbefb50e8939281f`，所有移除或改写的上游原档均可在该提交中完整追溯。
+
+- **拆分净化 `qu-ai-wei`**：将原 95.6 KB 的 [source.md](references/qu-ai-wei/source.md) 改为简洁导航与模式速查，拆出按需小文件 [register-exceptions.md](references/qu-ai-wei/references/register-exceptions.md)（九种语体、激活规则子集、例外雷区与五档降级保护）与 [style-and-mechanics.md](references/qu-ai-wei/references/style-and-mechanics.md)（密度原则、避免过度修正、中英混排、全角标点分工与常见英文式语序病）。移除与根入口冲突的原 YAML frontmatter、强制门检声明、固定“毛边”配额、强制打磨报告与繁体拒绝流程，同时移除未用于写作的上游 `README.md`、`CHANGELOG.md` 与 `scripts/`；修正 `brand-voice.md` 对旧打磨报告的引用及 `#34` 归类不一致，保留 `LICENSE`、`patterns.md`、`brand-voice.md`、`examples.md`、`reference-models.md` 与 `sources.md`。
+- **精简 `humanizer-zh`**：改写 [source.md](references/humanizer-zh/source.md)，移除原 YAML frontmatter、固定改写流程、机械检查清单与 50 分质量评分表，并移除冗余 `README.md` 与空 `.gitignore`；保留核心思路、避免无菌写作原则与全部 24 类模式速查，保留 `LICENSE`。
+- **清理 `asd-ste100` 入口头部**：去除 [source.md](references/asd-ste100/source.md) 顶部的 5 行上游 YAML frontmatter，保留版本号与全部规则、示例和 `ste-lint.py`。
+- **清理 `ccf-writing-skills` 历史遗留**：移除 0.5.0 已淘汰故事线相关的 `references/custom-format/`、`references/exemplars/evaluation/` 与上游配置记录 `source-openai.yaml`，同步更新 `source.md`、`exemplars/index.md` 与 `writing-checklists.md` 中的引用；保留全部 22 张顶会论文卡片与核心写作、会议适配、查漏和审阅模块。
+- **收敛学术入口并给根 `SKILL.md` 减负**：新增 [references/academic-writing.md](references/academic-writing.md) 承接长篇论文起草、重组、论断与局限、小节粒度以及 Nature / CCF 统一分流；精简根 [SKILL.md](SKILL.md) 消除跨节重复补丁与超长规则段，并收窄 `description` 聚焦写作与科研任务（泛日常回复偏好交给 `AGENTS.md` / `CLAUDE.md`）。
+- **新增轻量自检脚本**：新增 [scripts/check-repo.py](scripts/check-repo.py)，用于校验唯一 `SKILL.md` 入口、根入口体积预算、参考头部无冲突 frontmatter、全仓 Markdown 相对链接完整性与 `ste-lint.py --selftest`。
