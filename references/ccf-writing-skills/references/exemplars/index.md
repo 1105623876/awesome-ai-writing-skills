@@ -1,23 +1,12 @@
 # Exemplar Index
 
-Use this index when the user asks to learn writing moves from strong papers or explicitly chooses the source author's custom exemplar format. Load only the cards that match the target paper. Do not load every card by default.
-
-## Optional Source-Author Format
-
-Use `references/custom-format/default-user-format.md` only when the current user chooses that format. An unspecified venue does not activate it. The source author selected these two cards:
-
-| Role | Venue | Card | Use when |
-| --- | --- | --- | --- |
-| Source-author exemplar | ICLR family | `cards/llava-4d.md` | 4D scene understanding, spatiotemporal prompts, dataset plus model papers |
-| Source-author exemplar | CVPR | `cards/vggt.md` | feed-forward geometry, multi-task visual prediction, simple model versus optimization |
-
-These two cards are sources for the optional exemplar format, not the current user's assumed preferences. Do not treat them as ordinary venue best-paper cards unless the user explicitly asks to compare against ICLR/CVPR best-paper style.
+Use this index when the user asks to learn writing moves from strong papers. Load only the cards that match the target paper. Do not load every card by default.
 
 ## Selection Rule
 
-Pick at most 2-4 cards:
+Pick at most 2–4 cards:
 
-- Without a target venue, select by the current topic, evidence type, and requested style; do not default to the custom-format cards.
+- Without a target venue, select by the current topic, evidence type, and requested style.
 - Use same venue or venue family first when a target venue is specified.
 - Use same evidence type second: theorem, benchmark, user study, system, dataset, or ablation-heavy model.
 - Use same story shape third: new task, new benchmark, new model family, new capability, or new evaluation economy.
@@ -25,16 +14,16 @@ Pick at most 2-4 cards:
 
 Use cards to borrow writing moves, not claims, wordings, examples, or technical content.
 
-## ICLR And CVPR Recent Best-Paper Cards
-
-Use these cards when the user explicitly asks for ICLR/CVPR best-paper or outstanding-paper style.
+## ICLR And CVPR Recent Cards
 
 | Venue/year | Card | Use when |
 | --- | --- | --- |
 | ICLR 2026 Outstanding Papers | `cards/iclr-2026-outstanding-papers.md` | theoretical succinctness or LLM conversation-failure papers |
+| ICLR 2026 (4D scene) | `cards/llava-4d.md` | 4D scene understanding, spatiotemporal prompts, dataset plus model papers |
 | ICLR 2025 Outstanding Papers | `cards/iclr-2025-outstanding-papers.md` | safety alignment, fine-tuning dynamics, and uncertainty-guided exploration papers |
 | ICLR 2024 Outstanding Papers | `cards/iclr-2024-outstanding-papers.md` | large-model reasoning, data curation, equivariance, and principled learning papers |
-| CVPR 2025 Best Paper | `cards/cvpr-2025-vggt-best-paper.md` | CVPR best-paper status note for VGGT; load `cards/vggt.md` for writing moves |
+| CVPR 2025 Best Paper (VGGT) | `cards/vggt.md` | feed-forward geometry, multi-task visual prediction, simple model versus optimization |
+| CVPR 2025 Best Paper (note) | `cards/cvpr-2025-vggt-best-paper.md` | CVPR best-paper status note for VGGT; pair with `cards/vggt.md` for writing moves |
 | CVPR 2024 Best Papers | `cards/cvpr-2024-best-papers.md` | human-feedback text-to-image and generative image dynamics papers |
 | CVPR 2023 Best Papers | `cards/cvpr-2023-best-papers.md` | visual programming and planning-oriented autonomous driving papers |
 
@@ -59,7 +48,6 @@ Use these cards when the user explicitly asks for ICLR/CVPR best-paper or outsta
 
 ## Recommended Bundles
 
-- Explicitly chosen source-author format: consult `references/custom-format/default-user-format.md` and the relevant `llava-4d.md` or `vggt.md` card.
 - 4D embodied AI paper: `llava-4d.md`, `vggt.md`, `neurips-2025-1000-layer-ssl-rl.md`.
 - ICLR-style theory or LLM paper: one ICLR recent best-paper card plus one same-topic card.
 - CVPR-style vision paper: one CVPR recent best-paper card plus `vggt.md` if the paper involves 3D geometry or multi-task prediction.

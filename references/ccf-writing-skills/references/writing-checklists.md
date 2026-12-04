@@ -4,7 +4,7 @@ Use this file to prevent omissions during planning, drafting, revision, score li
 
 ## Intake Checklist
 
-- Use the supplied venue, track, and paper type when relevant. If no venue is given, follow the current discipline and writing task; do not assume the source author's custom format.
+- Use the supplied venue, track, and paper type when relevant. If no venue is given, follow the current discipline and writing task.
 - Deadline pressure and desired output granularity are known: plan, rewrite, line edit, review, or final check.
 - Available materials are listed: manuscript, appendix, figures, tables, reviews, code, experiments, references, style exemplars.
 - Missing materials that affect confidence are named.
@@ -14,7 +14,6 @@ Use this file to prevent omissions during planning, drafting, revision, score li
 
 - Venue family is mapped with `ccf-a-venue-map.md` when a CCF-A target is named.
 - Venue expectations are selected from `venue-adapters.md` only for a specified venue.
-- `custom-format/default-user-format.md` is used only if the current user chooses that exemplar format.
 - Exemplar cards are used only for writing moves, not wording or technical content.
 - Venue-specific evidence package is visible: baselines, ablations, proof, user study, systems evaluation, security threat model, visual evidence, or theory proof as appropriate.
 
