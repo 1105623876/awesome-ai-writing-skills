@@ -8,7 +8,7 @@ description: >-
   guidance, paper translation/reading, concept explainers, HTML visual explainers,
   and STE-flavored/Strict English technical writing (tool descriptions, error
   messages, technical docs). 不用于鉴定文本是否由 AI 生成。
-license: MIT
+license: LicenseRef-MITNC-1.0
 metadata:
   version: "0.6.0"
 ---

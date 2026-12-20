@@ -2,7 +2,9 @@
 
 `references/paper-translate/`、`references/paper-well-know/` 和 `references/concept-well-know/` 由本仓库 PR #2 的贡献改写，各自的 MIT [翻译许可](references/paper-translate/LICENSE)、[阅读许可](references/paper-well-know/LICENSE)和[概念许可](references/concept-well-know/LICENSE)原样保留（Copyright (c) 2026 ai-writing contributors）。它们不捆绑论文或标准正文；使用时访问的论文、网页、字体和外部工具仍按各自许可处理。
 
-`references/` 保存以下参考 skill 的来源材料。来源、版本和整合方式见 [SOURCES.md](SOURCES.md)，各项目原有的版权声明与许可证随文件保留。本项目的 MIT 许可证适用于本项目编写的入口和说明，不替代参考材料各自的许可。
+根目录的 [MITNC-1.0](LICENSE) 适用于本项目原创入口、文档、示例和自检脚本中有权采用该条款的内容。此前按 MIT 发布的版本仍可按[当时的 MIT 许可证](https://github.com/1105623876/awesome-ai-writing-skills/blob/b34c6c8/LICENSE)使用。MITNC 正文取自 [The Shop 的固定版本](https://github.com/the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE)，沿用本项目原有版权署名。
+
+`references/` 保存以下参考 skill 的来源材料。来源、版本和整合方式见 [SOURCES.md](SOURCES.md)。PR #2 的贡献、各上游材料及捆绑依赖继续适用各自的原许可，版权声明和许可文本随文件保留。
 
 ## MIT 项目
 
@@ -42,12 +44,12 @@ SOFTWARE.
 
 ## Apache-2.0 项目
 
-[nature-skills](https://github.com/Yuan1z0825/nature-skills) 的 `skills/nature-shared/core/` 中五份文件经改写后置于 `references/nature-writing/references/`，采用 Apache License 2.0，许可全文见 [LICENSE](references/nature-writing/LICENSE)。上游仓库未附 NOTICE 文件。按该许可第 4 条，每个改写文件开头注明了来源提交和修改范围，选取与改写说明见 [SOURCES.md](SOURCES.md)。本项目的 MIT 许可不替代 Apache-2.0 对这些文件的约束。
+[nature-skills](https://github.com/Yuan1z0825/nature-skills) 的 `skills/nature-shared/core/` 中五份文件经改写后置于 `references/nature-writing/references/`，采用 Apache License 2.0，许可全文见 [LICENSE](references/nature-writing/LICENSE)。上游仓库未附 NOTICE 文件。按该许可第 4 条，每个改写文件开头注明了来源提交和修改范围，选取与改写说明见 [SOURCES.md](SOURCES.md)。
 
 ## 其他材料
 
-HTML 渲染脚本捆绑了 `@dagrejs/dagre` 3.1.1、`@dagrejs/graphlib` 4.0.5 和 `marked` 18.0.14。各依赖的完整署名与 MIT 许可保存在[渲染器许可清单](references/answer-me-with-html/scripts/THIRD_PARTY_NOTICES.md)中；marked 的 LICENSE 另含 John Gruber 的 Markdown 版权与 BSD 风格条款，dagre 的附加打包声明也一并保留。本项目的 MIT 许可不替代这些条款。
+HTML 渲染脚本捆绑了 `@dagrejs/dagre` 3.1.1、`@dagrejs/graphlib` 4.0.5 和 `marked` 18.0.14。各依赖的完整署名与 MIT 许可保存在[渲染器许可清单](references/answer-me-with-html/scripts/THIRD_PARTY_NOTICES.md)中。marked 的 LICENSE 另含 John Gruber 的 Markdown 版权与 BSD 风格条款，dagre 的附加打包声明也一并保留。
 
-Humanizer-zh 声明其内容基于维基百科社区的 [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) 页面。该页面的文本采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 许可，另有条款可能适用；页面保留[贡献者历史](https://en.wikipedia.org/w/index.php?title=Wikipedia:Signs_of_AI_writing&action=history)。此处记录上游声明和页面许可，不对具体内容的衍生关系或许可兼容性作额外判断，本项目的 MIT 许可也不替代该页面的许可。
+Humanizer-zh 声明其内容基于维基百科社区的 [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) 页面。该页面的文本采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 许可，另有条款可能适用。页面保留[贡献者历史](https://en.wikipedia.org/w/index.php?title=Wikipedia:Signs_of_AI_writing&action=history)。此处仅记录上游声明和页面许可。
 
 CCF 参考自带的 3 篇论文 PDF（`references/ccf-writing-skills/paper_ref/`）**未包含在本仓库中**（已由 `.gitignore` 排除）；其版权归论文作者或出版方，上游仓库的 MIT 许可不当然延伸至这些论文。ASD-STE100 标准正文和官方词典不在本项目中，参考 skill 的 MIT 许可不延伸至该标准。

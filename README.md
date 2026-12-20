@@ -101,4 +101,4 @@ Skill 面向具体写作和科研任务；如果想让助手日常聊天也保�
 
 - **保真与授权**：润色不擅自改动事实、限定条件或论断强度；发现论断超出证据，或字数限制与必留信息冲突时，会直接指出，不代编数据、引文或实验。
 - **范围说明**：这里的“去 AI 味”是清理套话、重复和防御腔，不承诺绕过 AI 检测器或保证论文录用，也不用于鉴定文本是否由 AI 生成。
-- **来源与许可**：各参考的版本、上游来源与删改记录见 [SOURCES.md](SOURCES.md)。本项目入口和说明采用 [MIT 许可证](LICENSE)，各参考与捆绑渲染器的版权和许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- **来源与许可**：本项目原创内容采用 [MITNC-1.0](LICENSE)。独立用户为自己的目的使用 Claude Code，适用许可证第 2(c) 条。此前按 MIT 发布的版本仍可按原授权使用。各参考的来源与改动见 [SOURCES.md](SOURCES.md)，PR #2、上游参考与捆绑依赖的原许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
